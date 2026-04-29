@@ -5,12 +5,15 @@ const planch = document.querySelector('#logomark');
 const board = document.querySelector('#ouija');
 let animating = false;
 
+let mouseX = 0;
+let mouseY = 0;
+
 function handleForm(event) { 
 	event.preventDefault(); 
 	let rect = board.getBoundingClientRect();
 	let response = [];
 	
-	response.push([rect.right*0.75, rect.top * 1.2]);	
+	response.push([rect.right*0.70, rect.top * 1.2]);	
 	response.push([rect.left * 1.8, rect.top * 0.9]);
 	response.push([rect.left * 2.3, rect.top * 1.1]);
 
@@ -18,7 +21,7 @@ function handleForm(event) {
 	let planchX= planchBox.x;
 	let planchY = planchBox.y;
 	planch.animate([
-		{transform: `translateX(${planchX}px) translateY(${planchY}px)`},
+		// {transform: `translateX(${planchX}px) translateY(${planchY}px)`},
 		{transform: `translateX(${response[0][0]}px) translateY(${response[0][1]}px) rotate(-30deg)`},
 		{transform: `translateX(${response[1][0]}px) translateY(${response[1][1]}px) rotate(10deg)`},
 		{transform: `translateX(${response[2][0]}px) translateY(${response[2][1]}px) rotate(-15deg)`},
@@ -34,8 +37,6 @@ planch.addEventListener('animationend', () => {
 if (shouldRun) {
 
 	const wordmark = document.querySelector('#wordmark');	
-	let mouseX = 0;
-	let mouseY = 0;
 	let bottomBound = wordmark.getBoundingClientRect().bottom;
 	wordmark.addEventListener("mousemove", (e) => {
 		mouseX = e.clientX;		
@@ -45,8 +46,8 @@ if (shouldRun) {
 	function animate() {
 		if (!animating) {
 			planch.style.setProperty('--mouseX', `${Math.round(mouseX)}px`);
-			if (mouseY >= bottomBound) {
-				mouseY = bottomBound-(bottomBound*0.50);		
+			if (mouseY*1.5 >= bottomBound) {
+				mouseY = bottomBound-(bottomBound*0.30);		
 			}
 			planch.style.setProperty('--mouseY', `${Math.round(mouseY)}px`);	
 			requestAnimationFrame(animate);
