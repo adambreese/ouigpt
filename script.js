@@ -21,7 +21,7 @@ function handleForm(event) {
 	let planchX= planchBox.x;
 	let planchY = planchBox.y;
 	planch.animate([
-		// {transform: `translateX(${planchX}px) translateY(${planchY}px)`},
+		{transform: `translateX(${planchX}px) translateY(${planchY}px)`},
 		{transform: `translateX(${response[0][0]}px) translateY(${response[0][1]}px) rotate(-30deg)`},
 		{transform: `translateX(${response[1][0]}px) translateY(${response[1][1]}px) rotate(10deg)`},
 		{transform: `translateX(${response[2][0]}px) translateY(${response[2][1]}px) rotate(-15deg)`},
